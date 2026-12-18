@@ -1,0 +1,201 @@
+<script lang="ts">
+	import anniversaryImage from "../assets/images/home/anniversaries.png";
+	import banner from "../assets/images/home/banner.png";
+	import birthdayCakeImage from "../assets/images/home/birthday_cake.png";
+	import christmasImage from "../assets/images/home/christmas.png";
+	import footer from "../assets/images/home/footer.png";
+	import justBecause from "../assets/images/home/just_because.png";
+	import logo from "../assets/images/home/logo2.png";
+	import purplePresentImage from "../assets/images/home/present_purple.png";
+	import redPresentImage from "../assets/images/home/present_red.png";
+	import titleImage from "../assets/images/home/title.png";
+	import valentinesDayImage from "../assets/images/home/valentines_day.png";
+</script>
+
+<div class="wrapper">
+	<img class="footer" src={footer} alt="footer" />
+	<nav style:background-image="url('{banner}')">
+		<img class="logo" src={logo} alt="logo" />
+		<div class="nav">
+			<a class="selected" href="/">home</a>
+			<a>about</a>
+			<a>faq</a>
+		</div>
+	</nav>
+	<main>
+		<img class="title" src={titleImage} alt="title" />
+		<div class="buttons">
+			<a href="/christmas" aria-label="christmas" class="christmas-button">
+				<img src={christmasImage} alt="christmas " />
+			</a>
+			<a href="/valentines" aria-label="valentines">
+				<img src={valentinesDayImage} alt="valentines" />
+			</a>
+			<a href="/birthday" aria-label="birthday">
+				<img src={birthdayCakeImage} alt="birthday" />
+			</a>
+		</div>
+		<div class="buttons-bottom">
+			<a href="/anniversary" aria-label="anniversary">
+				<img src={anniversaryImage} alt="anniversary" />
+			</a>
+			<a href="/justcuz" class="justcuz" aria-label="just cuz">
+				<img src={justBecause} alt="just cuz" />
+			</a>
+		</div>
+	</main>
+
+	<img class="red-present" src={redPresentImage} alt="present" />
+	<img class="purple-present-left" src={purplePresentImage} alt="present" />
+
+	<img class="purple-present" src={purplePresentImage} alt="present" />
+</div>
+
+<style>
+	@import url("https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap");
+	@import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Playpen+Sans:wght@100..800&display=swap");
+
+	.christmas-button {
+		transform: translateY(-10%);
+	}
+
+	.nav {
+		position: absolute;
+		top: 2.5vw;
+		right: 2vw;
+		display: flex;
+		gap: 0.25vw;
+
+		> * {
+			padding: 0.5em 1em 0.5em 1em;
+			font-size: 1vw;
+			font-weight: bold;
+			color: #782d3c;
+			font-family: "Playpen Sans";
+			border-radius: 100vmax;
+			transition: scale 0.15s;
+
+			&:hover {
+				scale: 108%;
+				background-color: #ffdadf;
+			}
+
+			&.selected {
+				background-color: #feb6c0;
+				color: #bf2f40;
+			}
+		}
+	}
+
+	.footer {
+		width: 100%;
+		pointer-events: none;
+		position: fixed;
+		bottom: 0px;
+	}
+
+	.title {
+		font-family: "Playpen Sans";
+		width: 38%;
+		margin-left: auto;
+		margin-right: auto;
+		display: flex;
+		justify-content: center;
+		transform: translateY(-30%);
+	}
+
+	.logo {
+		margin-left: 9vw;
+		margin-top: 2.2vw;
+		width: 25vw;
+		color: #bf2f40;
+	}
+
+	.wrapper {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		position: relative;
+		overflow: hidden;
+		background-color: #fdf0e6;
+	}
+
+	.red-present {
+		position: fixed;
+		bottom: -2vw;
+		left: -2vw;
+		width: 12vw;
+		rotate: 10deg;
+	}
+
+	.purple-present-left {
+		position: fixed;
+		bottom: -2vw;
+		left: 4vw;
+		width: 8vw;
+		rotate: 0deg;
+	}
+
+	.justcuz {
+		scale: 85%;
+
+		&:is(.justcuz):hover {
+			scale: 88%;
+		}
+	}
+
+	.purple-present {
+		position: fixed;
+		bottom: -1.5vw;
+		right: -1vw;
+		width: 10vw;
+		rotate: -10deg;
+	}
+
+	nav {
+		width: 100%;
+		height: 11vw;
+		margin-top: -2vw;
+		background-position: center;
+		background-size: cover;
+		position: relative;
+	}
+
+	.buttons-bottom {
+		grid-template-columns: repeat(2, 1fr);
+		margin-left: 26vw;
+		margin-right: 26vw;
+		margin-top: -1.5vw;
+	}
+
+	.buttons {
+		overflow: visible;
+		grid-template-columns: repeat(3, 1fr);
+		margin-left: 18vw;
+		margin-right: 18vw;
+		margin-top: -2vw;
+	}
+
+	.buttons,
+	.buttons-bottom {
+		display: grid;
+
+		> * {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			height: fit-content;
+			justify-content: center;
+			transition: scale 0.2s;
+
+			&:hover {
+				scale: 103%;
+			}
+
+			img {
+				width: 100%;
+				height: auto;
+			}
+		}
+	}
+</style>

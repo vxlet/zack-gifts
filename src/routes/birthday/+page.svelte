@@ -1,0 +1,116 @@
+<script lang="ts">
+	import { getNextHoliday } from "$lib/index.svelte";
+	import title from "../../assets/images/birthday/title.png";
+</script>
+
+<main>
+	<nav>
+		<a href="/">home</a>
+	</nav>
+	<div class="inner">
+		<img src={title} alt="zack birthday" />
+		<a class="birthday-17" href="/birthday/17">
+			<span class="number-17">17</span>
+		</a>
+		<div class="next">
+			<span>want more? the next zack birthday is in:</span>
+			<span class="countdown">{getNextHoliday(9, 30)}</span>
+		</div>
+	</div>
+</main>
+
+<style>
+	@import url("https://fonts.googleapis.com/css2?family=Cause:wght@100..900&display=swap");
+	@import url("https://fonts.googleapis.com/css2?family=Coiny&display=swap");
+
+	.next {
+		font-family: "Cause";
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1vw;
+		margin-top: auto;
+		margin-bottom: 2vw;
+
+		span:not(.countdown) {
+			font-size: 1.5vw;
+		}
+
+		.countdown {
+			background-color: #9b6f9b;
+			color: white;
+			font-size: 2vw;
+			padding: 0.5vw 3vw 0.5vw 3vw;
+			box-shadow: 0.5vw 0.5vw 0px rgba(0, 0, 0, 20%);
+			font-weight: bold;
+		}
+	}
+
+	nav {
+		position: fixed;
+		width: 100%;
+		top: 0.5vw;
+		left: 1vw;
+
+		> * {
+			color: white;
+			font-weight: bold;
+			text-shadow: 0.15vw 0.15vw 0vw rgba(0, 0, 0, 40%);
+			font-family: "Cause";
+			font-size: 2vw;
+		}
+	}
+
+	.inner {
+		background-color: #ffefff;
+		width: 100%;
+		height: 100%;
+		display: flex;
+		box-shadow: 0.8vw 0.8vw 0px rgba(0, 0, 0, 10%);
+		flex-direction: column;
+		gap: 4vw;
+		align-items: center;
+	}
+
+	main {
+		height: 99%;
+		width: 100%;
+		padding: 4vw;
+		background-color: #ffd8fc;
+		min-height: 100%;
+		text-shadow: 0px 0px 0.5rem black;
+	}
+
+	.number-17 {
+		font-family: "Cause";
+		font-size: 3vw;
+		font-weight: 900;
+		position: relative;
+		width: fit-content;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 1;
+		background-color: white;
+		box-shadow: 0.25vw 0.25vw 0.25vw rgba(0, 0, 0, 20%);
+		color: rgb(167, 158, 184);
+	}
+
+	.birthday-17 {
+		padding: 2vw;
+		background-color: lavender;
+		aspect-ratio: inherit;
+		display: flex;
+		overflow: hidden;
+		position: relative;
+		width: 10vw;
+		height: 10vw;
+		box-shadow: 0.25rem 0.25rem 0.5rem rgba(0, 0, 0, 30%);
+		border-radius: 0.8vw;
+		transition: scale 0.1s;
+
+		&:hover {
+			scale: 103%;
+		}
+	}
+</style>
