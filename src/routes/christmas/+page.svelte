@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MoveRight } from "@lucide/svelte";
+	import { MoveLeft, MoveRight } from "@lucide/svelte";
 	import { onMount } from "svelte";
 	import icicleImage from "../../assets/images/christmas/icicles.png";
 	import snowFloor from "../../assets/images/christmas/snow_floor.png";
@@ -44,7 +44,10 @@
 
 <div class="wrapper">
 	<nav>
-		<a href="/">home</a>
+		<a href="/">
+			<MoveLeft size={40} style="transform: translateY(-10%)" />
+			home
+		</a>
 		<div class="icicles" style:background-image="url('{icicleImage}')"></div>
 	</nav>
 	<main>
@@ -195,6 +198,9 @@
 			font-family: "Henny Penny";
 			font-size: 1.5vw;
 			transition: scale 0.2s;
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
 			text-shadow: 0px 0px 0.5vw black;
 
 			&:hover {
@@ -249,7 +255,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		background-color: #192a48;
+		background-image: linear-gradient(to bottom, #192a48, #132037);
 		position: relative;
 	}
 

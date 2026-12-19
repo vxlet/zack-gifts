@@ -13,7 +13,7 @@
 	</nav>
 
 	<h1>
-		Valentine's
+		Zackentine's
 		<br />
 		Day
 	</h1>
@@ -21,7 +21,7 @@
 	<span class="empty">nothing here yet... keep dating vi to get valentine's day gifts :3</span>
 
 	<div class="next">
-		<span>want more? next valentine's day is in:</span>
+		<span>want more? next zackentine's day is in:</span>
 		<span class="countdown">{getNextHoliday(2, 14)}</span>
 	</div>
 </main>
