@@ -77,7 +77,7 @@
 	h2 {
 		color: #e5ab91;
 		font-family: "Sour Gummy";
-		font-size: 1vw;
+		font-size: 1.5vw;
 	}
 
 	.buttons {

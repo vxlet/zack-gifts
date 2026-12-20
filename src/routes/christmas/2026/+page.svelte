@@ -1,5 +1,41 @@
 <script lang="ts">
 	import { MoveLeft } from "@lucide/svelte";
+	import { onMount } from "svelte";
+	import icicleImage from "../../../assets/images/christmas/icicles.png";
+	import snowFloor from "../../../assets/images/christmas/snow_floor.png";
+	import tree from "../../../assets/images/christmas/tree.png";
+
+	type Snowflake = {
+		x: number;
+		y: number;
+		speed: number;
+		scale: number;
+	};
+
+	let snowflakes: Snowflake[] = $state([]);
+	let innerWidth = $state(0);
+	let innerHeight = $state(0);
+
+	function updateSnowflakes() {
+		snowflakes.forEach(snowflake => {
+			snowflake.y += snowflake.speed;
+			if (snowflake.y + 15 > innerHeight) {
+				snowflake.y = -15;
+			}
+		});
+		setTimeout(updateSnowflakes, 10);
+	}
+
+	onMount(() => {
+		snowflakes = Array.from({ length: 100 }, () => ({
+			y: Math.random() * innerHeight,
+			x: Math.random() * innerWidth,
+			speed: Math.random() + 0.5,
+			scale: Math.random() * 0.5 + 0.5,
+		}));
+
+		updateSnowflakes();
+	});
 
 	type Chapter = {
 		name: string;
@@ -8,193 +44,413 @@
 
 	let chapters: Chapter[] = [
 		{ name: "Prologue", timestamp: 0 },
-		{ name: "Chapter 1", timestamp: 0 },
-		{ name: "Chapter 2", timestamp: 0 },
-		{ name: "Chapter 3", timestamp: 0 },
-		{ name: "Chapter 4", timestamp: 0 },
-		{ name: "Chapter 5", timestamp: 0 },
-		{ name: "Chapter 6", timestamp: 0 },
-		{ name: "Chapter 7", timestamp: 0 },
-		{ name: "Chapter 8", timestamp: 0 },
-		{ name: "Chapter 9", timestamp: 0 },
-		{ name: "Chapter 10", timestamp: 0 },
-		{ name: "Chapter 11", timestamp: 0 },
-		{ name: "Chapter 12", timestamp: 0 },
-		{ name: "Chapter 13", timestamp: 0 },
-		{ name: "Chapter 14", timestamp: 0 },
-		{ name: "Chapter 15", timestamp: 0 },
-		{ name: "Chapter 16", timestamp: 0 },
-		{ name: "Chapter 17", timestamp: 0 },
-		{ name: "Chapter 18", timestamp: 0 },
-		{ name: "Chapter 19", timestamp: 0 },
-		{ name: "Chapter 20", timestamp: 0 },
-		{ name: "Chapter 21", timestamp: 0 },
-		{ name: "Chapter 22", timestamp: 0 },
-		{ name: "Chapter 23", timestamp: 0 },
-		{ name: "Chapter 24", timestamp: 0 },
-		{ name: "Chapter 25", timestamp: 0 },
-		{ name: "Chapter 26", timestamp: 0 },
-		{ name: "Chapter 27", timestamp: 0 },
-		{ name: "Chapter 28", timestamp: 0 },
-		{ name: "Chapter 29", timestamp: 0 },
-		{ name: "Chapter 30", timestamp: 0 },
-		{ name: "Chapter 31", timestamp: 0 },
-		{ name: "Chapter 32", timestamp: 0 },
-		{ name: "Chapter 33", timestamp: 0 },
-		{ name: "Chapter 34", timestamp: 0 },
-		{ name: "Chapter 35", timestamp: 0 },
-		{ name: "Chapter 36", timestamp: 0 },
-		{ name: "Chapter 37", timestamp: 0 },
-		{ name: "Chapter 38", timestamp: 0 },
+		{ name: "1", timestamp: 0 },
+		{ name: "2", timestamp: 0 },
+		{ name: "3", timestamp: 0 },
+		{ name: "4", timestamp: 0 },
+		{ name: "5", timestamp: 0 },
+		{ name: "6", timestamp: 0 },
+		{ name: "7", timestamp: 0 },
+		{ name: "8", timestamp: 0 },
+		{ name: "9", timestamp: 0 },
+		{ name: "10", timestamp: 0 },
+		{ name: "11", timestamp: 0 },
+		{ name: "12", timestamp: 0 },
+		{ name: "13", timestamp: 0 },
+		{ name: "14", timestamp: 0 },
+		{ name: "15", timestamp: 0 },
+		{ name: "16", timestamp: 0 },
+		{ name: "17", timestamp: 0 },
+		{ name: "18", timestamp: 0 },
+		{ name: "19", timestamp: 0 },
+		{ name: "20", timestamp: 0 },
+		{ name: "21", timestamp: 0 },
+		{ name: "22", timestamp: 0 },
+		{ name: "23", timestamp: 0 },
+		{ name: "24", timestamp: 0 },
+		{ name: "25", timestamp: 0 },
+		{ name: "26", timestamp: 0 },
+		{ name: "27", timestamp: 0 },
+		{ name: "28", timestamp: 0 },
+		{ name: "29", timestamp: 0 },
+		{ name: "30", timestamp: 0 },
+		{ name: "31", timestamp: 0 },
+		{ name: "32", timestamp: 0 },
+		{ name: "33", timestamp: 0 },
+		{ name: "34", timestamp: 0 },
+		{ name: "35", timestamp: 0 },
+		{ name: "36", timestamp: 0 },
+		{ name: "37", timestamp: 0 },
+		{ name: "38", timestamp: 0 },
 		{ name: "Epilogue", timestamp: 0 },
 	];
 </script>
 
-<div class="wrapper">
-	<nav>
-		<a href="/christmas">
-			<MoveLeft size={30} />
-			christmas
-		</a>
-		<a href="/">home</a>
-	</nav>
-	<main>
-		<div class="zackmas">
-			<h1>Zackmas 2026</h1>
-			<h2>featuring mistborn</h2>
-		</div>
+<svelte:window bind:innerWidth bind:innerHeight />
 
+<div class="wrapper">
+	<main>
+		<div class="top">
+			<nav>
+				<a href="/christmas">
+					<MoveLeft size={40} style="transform: translateY(-10%)" />
+					christmas
+				</a>
+				<div class="icicles" style:background-image="url('{icicleImage}')"></div>
+			</nav>
+			<h1>
+				Zackmas
+				<br />
+				2026
+			</h1>
+			<h2 class="subtitle">featuring mistborn!</h2>
+			<img class="tree-left" src={tree} alt="tree" />
+			<img class="tree-right" src={tree} alt="tree" />
+			<img class="floor" src={snowFloor} alt="snow floor" />
+		</div>
 		<div class="mistborn">
-			<h2>Mistborn</h2>
+			<h2>
+				Merry Christ
+				<span>mist</span>
+			</h2>
+			<h3>violet reads the entire first mistborn book out loud. on video. seriously. its 26 hours long.</h3>
 			<div class="video">
-				<video></video>
-				<div class="chapters">
-					{#each chapters as chapter}
-						<button class="chapter">{chapter.name}</button>
-					{/each}
+				<video controls></video>
+				<div class="parts">
+					<div class="logue">
+						<button>Prologue</button>
+						<button>Epilogue</button>
+					</div>
+					<div class="part">
+						Part I
+						<div class="chapters" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);">
+							{#each { length: 7 } as _, chapterIndex}
+								<button>{chapterIndex + 1}</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="part">
+						Part II
+						<div class="chapters" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);">
+							{#each { length: 8 } as _, chapterIndex}
+								<button>{chapterIndex + 8}</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="part">
+						Part III
+						<div class="chapters" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr);">
+							{#each { length: 10 } as _, chapterIndex}
+								<button>{chapterIndex + 16}</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="part">
+						Part IV
+						<div class="chapters" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr);">
+							{#each { length: 10 } as _, chapterIndex}
+								<button>{chapterIndex + 26}</button>
+							{/each}
+						</div>
+					</div>
+
+					<div class="part">
+						Part V
+						<div class="chapters" style="grid-template-columns: repeat(3, 1fr);">
+							{#each { length: 3 } as _, chapterIndex}
+								<button>{chapterIndex + 36}</button>
+							{/each}
+						</div>
+					</div>
 				</div>
 			</div>
-			<h3>violet reads the entire first mistborn book out loud</h3>
 		</div>
 	</main>
 </div>
 
+<div class="snowflakes">
+	{#each snowflakes as snowflake}
+		<div class="snowflake" style:scale={snowflake.scale} style:top="{snowflake.y}px" style:left="{snowflake.x}px"></div>
+	{/each}
+</div>
+
 <style>
-	@import url("https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Fredericka+the+Great&family=Henny+Penny&family=Rouge+Script&family=Rubik+Spray+Paint&display=swap");
+	@import url("https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Henny+Penny&family=Rouge+Script&display=swap");
 
-	.wrapper {
-		background-image: linear-gradient(to bottom, #192a48, #132037);
+	.subtitle {
+		font-family: "Fredericka the Great", serif;
+		font-size: 1.5vw;
+		color: white;
+		background-color: darkred;
+		transform: skew(-15deg) rotate(-5deg);
+		padding: 0.1em 0.5em 0.1em 0.5em;
+		box-shadow: 0.5vw 0.5vw 0px white;
 	}
 
-	nav {
-		padding: 2vw;
-		display: flex;
-		width: 100%;
-		position: absolute;
-		top: 0px;
-		left: 0px;
-
-		> * {
-			font-family: "Fontdiner Swanky", serif;
-			font-size: 1.5vw;
-			color: white;
-			display: flex;
-			align-items: center;
-			gap: 0.5em;
-			transition: scale 0.2s;
-
-			&:hover {
-				scale: 105%;
-			}
-
-			&:nth-child(2) {
-				margin-left: auto;
-			}
-		}
-	}
-
-	.zackmas {
-		height: 100dvh;
+	.parts {
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-		gap: 1vw;
+		flex-wrap: wrap;
 
-		h1 {
-			color: white;
+		.logue {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 2vw;
+			margin-bottom: 1vw;
+
+			> * {
+				padding: 0.25em 2em 0.25em 2em;
+				background-color: darkred;
+				text-align: center;
+				color: white;
+				font-size: 1.25vw;
+				font-family: "Rouge Script";
+				font-weight: bold;
+				transition: scale 0.2s;
+
+				&:hover {
+					scale: 105%;
+				}
+			}
+		}
+
+		.part {
 			font-family: "Fredericka the Great", serif;
-			font-size: 6vw;
-			transform: skew(-15deg) rotate(-3deg);
 			text-transform: uppercase;
+			font-size: 3vw;
+			position: relative;
+			width: 50%;
+			text-align: center;
+
+			&:last-child {
+				margin-left: auto;
+				margin-right: auto;
+			}
 		}
 
-		h2 {
-			color: white;
-			font-family: "Fontdiner Swanky", serif;
-			font-size: 1.25vw;
-			background-color: darkred;
-			transform: skew(-15deg) rotate(-5deg);
-			padding: 0.5em 1em 0.5em 1em;
-			box-shadow: 0.5vw 0.5vw 0px white;
-		}
-	}
+		.chapters {
+			margin-bottom: 1vw;
+			display: flex;
+			gap: 1vw;
+			align-items: center;
+			justify-content: center;
+			place-items: center;
+			width: fit-content;
+			margin-left: auto;
+			margin-right: auto;
+			position: relative;
+			justify-content: center;
+			padding: 1vw;
+			display: grid;
 
-	.video {
-		display: flex;
-		width: 100%;
-		height: 80%;
-		gap: 5vw;
-	}
+			button {
+				font-family: "Rouge Script";
+				font-size: 2vw;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-weight: bold;
+				background-size: cover;
+				background-color: darkred;
+				color: white;
+				width: 2.25vw;
+				height: 2.25vw;
+				transition: scale 0.2s;
+				box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
 
-	.chapters {
-		display: flex;
-		flex-direction: column;
-		flex-grow: 1;
-		height: 100%;
-		overflow-x: visible;
-		padding-left: 1vw;
-		padding-right: 1vw;
-		overflow-y: auto;
-		gap: 0.5vw;
-	}
-
-	.chapter {
-		background-color: white;
-		font-family: "Rubik Spray Paint";
-		font-size: 1.5vw;
-		width: 100%;
-		text-align: left;
-		border-radius: 0.25em;
-		padding: 0.25em;
-		transition: scale 0.2s;
-
-		&:hover {
-			scale: 103%;
+				&:hover {
+					scale: 108%;
+				}
+			}
 		}
 	}
 
 	.mistborn {
-		background-color: darkred;
-		display: flex;
-		align-items: center;
-		flex-direction: column;
-		gap: 2vw;
-		padding: 4vw;
+		box-shadow: 0px 0px 4vw #d8e4f4;
+		z-index: 9;
+		background: linear-gradient(to bottom, #d8e4f4, #aaaacc);
 		width: 100%;
 		height: 100dvh;
-
-		video {
-			width: 60%;
-			aspect-ratio: 16 / 9;
-			background-color: black;
-		}
+		display: flex;
+		padding: 3vw;
+		flex-direction: column;
+		align-items: center;
 
 		h2 {
-			color: white;
-			font-size: 4vw;
-			text-transform: uppercase;
 			font-family: "Fredericka the Great", serif;
+			color: black;
+			font-size: 5vw;
+			text-transform: uppercase;
+			display: flex;
+
+			span {
+				color: #ff4455;
+			}
 		}
+
+		.video {
+			width: 100%;
+			flex-grow: 1;
+			margin-top: 2vw;
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			align-items: center;
+
+			video {
+				aspect-ratio: 16 / 9;
+				background-color: black;
+			}
+		}
+
+		h3 {
+			font-family: "Henny Penny";
+			font-size: 1.5vw;
+			font-weight: bold;
+
+			text-shadow: 0.05em 0.05em 0px #ff4455;
+		}
+	}
+
+	.tree-left {
+		position: absolute;
+		pointer-events: none;
+		height: 30vw;
+		left: -5vw;
+		bottom: 2.75vw;
+	}
+
+	.tree-right {
+		position: absolute;
+		pointer-events: none;
+		height: 30vw;
+		right: -5vw;
+		bottom: 1vw;
+	}
+
+	.floor {
+		width: 100%;
+		position: absolute;
+		bottom: 0px;
+		left: 0px;
+		pointer-events: none;
+	}
+
+	.snowflakes {
+		position: fixed;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		z-index: 999;
+		pointer-events: none;
+	}
+
+	.snowflake {
+		border-radius: 50%;
+		background-color: white;
+		height: 0.3vw;
+		width: 0.3vw;
+		position: absolute;
+	}
+
+	.wrapper {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background-color: #777799;
+	}
+
+	nav {
+		background-color: #abcaec;
+		width: 100%;
+		height: 4vw;
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		z-index: 999;
+		display: flex;
+		align-items: center;
+		padding-left: 2vw;
+		padding-top: 0.8vw;
+
+		> * {
+			color: white;
+			font-family: "Henny Penny";
+			font-size: 1.5vw;
+			transition: scale 0.2s;
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
+			text-shadow: 0px 0px 0.5vw black;
+
+			&:hover {
+				scale: 108%;
+			}
+		}
+	}
+
+	h1 {
+		font-family: "Fredericka the Great", serif;
+		color: white;
+		font-size: 7vw;
+		transform: skew(-15deg) rotate(-5deg);
+		text-align: center;
+		text-transform: uppercase;
+		position: relative;
+
+		&::before {
+			content: "merry";
+			color: #ff4455;
+			font-family: "Rouge Script", cursive;
+			text-transform: none;
+			position: absolute;
+			top: -0.2em;
+			left: -1em;
+			font-size: 4vw;
+			rotate: -25deg;
+		}
+	}
+
+	.icicles {
+		width: 100%;
+		height: 10vw;
+		pointer-events: none;
+		background-repeat: repeat-x;
+		background-size: contain;
+		position: absolute;
+		left: 0px;
+		top: 99%;
+		z-index: 99;
+		transform-origin: 50% 0%;
+		transform: scaleY(50%);
+	}
+
+	main {
+		width: 100%;
+		height: 100dvh;
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		position: relative;
+		overflow-y: auto;
+	}
+
+	.top {
+		padding: 2vw;
+		padding-top: 3vw;
+		padding-bottom: 0px;
+		width: 100%;
+		height: 100dvh;
+		background-image: linear-gradient(to bottom, #192a48, #132037);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		position: relative;
 	}
 </style>
