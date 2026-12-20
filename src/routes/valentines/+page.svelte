@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { getNextHoliday } from "$lib/index.svelte";
 	import { MoveLeftIcon } from "@lucide/svelte";
-	import background from "../../assets/images/valentines/background.jpg";
+	import background from "../../assets/images/valentines/background.png";
 	import roseImage from "../../assets/images/valentines/rose.png";
-	import HangingHeart from "./components/HangingHeart.svelte";
 
 	let innerWidth = $state(0);
 	let innerHeight = $state(0);
@@ -11,8 +10,9 @@
 
 <svelte:window bind:innerWidth bind:innerHeight />
 
+<!-- these are hardcoded into the background now -->
 <!-- left -->
-<HangingHeart color="pink" x={innerWidth / 20} y={innerHeight / 2.8} size={1} />
+<!-- <HangingHeart color="pink" x={innerWidth / 20} y={innerHeight / 2.8} size={1} />
 <HangingHeart color="red" x={innerWidth / 12} y={innerHeight / 1.5} size={1.8} />
 <HangingHeart color="pink" x={innerWidth / 6.2} y={innerHeight / 2.2} size={1.5} />
 <HangingHeart color="red" x={innerWidth / 7} y={innerHeight / 6} size={0.7} />
@@ -20,11 +20,11 @@
 <HangingHeart color="red" x={innerWidth / 3.8} y={innerHeight / 2.8} size={1} />
 
 <!-- right -->
-<HangingHeart color="pink" x={innerWidth / 1.5} y={innerHeight / 2} size={1.25} />
+<!-- <HangingHeart color="pink" x={innerWidth / 1.5} y={innerHeight / 2} size={1.25} />
 <HangingHeart color="red" x={innerWidth / 1.39} y={innerHeight / 1.4} size={2.25} />
 <HangingHeart color="red" x={innerWidth / 1.27} y={innerHeight / 2.5} size={1.25} />
 <HangingHeart color="pink" x={innerWidth / 1.19} y={innerHeight / 1.7} size={2} />
-<HangingHeart color="red" x={innerWidth / 1.09} y={innerHeight / 1.3} size={1.5} />
+<HangingHeart color="red" x={innerWidth / 1.09} y={innerHeight / 1.3} size={1.5} /> -->
 
 <main style:background-image="url('{background}')">
 	<nav>
@@ -187,7 +187,7 @@
 		}
 
 		.countdown {
-			background-color: rgb(255, 134, 152);
+			background-image: linear-gradient(to bottom right, rgb(255, 170, 183), rgb(232, 116, 133));
 			transform: skew(-15deg);
 			color: white;
 			font-size: 2.5vw;

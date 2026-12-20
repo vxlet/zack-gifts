@@ -10,6 +10,30 @@
 	import redPresentImage from "../assets/images/home/present_red.png";
 	import titleImage from "../assets/images/home/title.png";
 	import valentinesDayImage from "../assets/images/home/valentines_day.png";
+
+	let sending = $state(false);
+	let message = $state("");
+
+	async function quickPingViolet() {
+		sending = true;
+		message = "";
+
+		try {
+			const response = await fetch("/api/imlonely", {
+				method: "POST",
+			});
+
+			if (!response.ok) {
+				throw new Error("Failed to send notification");
+			}
+
+			message = "Notification sent!";
+		} catch (error) {
+			message = "Something went wrong.";
+		} finally {
+			sending = false;
+		}
+	}
 </script>
 
 <div class="wrapper">
@@ -50,9 +74,54 @@
 	<img class="purple-present" src={purplePresentImage} alt="present" />
 </div>
 
+<button class="quick-ping" onmousedown={quickPingViolet} disabled={sending}>
+	<div class="inner">
+		IM
+		<br />
+		LONELY
+	</div>
+</button>
+
 <style>
 	@import url("https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap");
 	@import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Playpen+Sans:wght@100..800&display=swap");
+	@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap");
+
+	.quick-ping {
+		position: fixed;
+		top: 8vw;
+		right: 1vw;
+		background-color: dimgray;
+		border-radius: 50%;
+		width: 7vw;
+		height: 7vw;
+		color: white;
+		transition: scale 0.2s;
+		box-shadow: 0.25vw 0.25vw 0vw rgba(0, 0, 0, 20%);
+		padding: 1vw;
+
+		.inner {
+			font-family: "Bowlby One";
+			font-size: 0.8vw;
+			background-image: linear-gradient(to bottom right, #ff99a5, #dd3339);
+			box-shadow: 0px 0px 1vw black;
+			border-radius: 50%;
+			width: 100%;
+			display: flex;
+			line-height: 1.25em;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+		}
+
+		&:hover {
+			scale: 105%;
+		}
+
+		&:active {
+			scale: 100%;
+		}
+	}
 
 	.christmas-button {
 		transform: translateY(-10%);

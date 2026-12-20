@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { getNextHoliday } from "$lib/index.svelte";
+	import { MoveLeft } from "@lucide/svelte";
 	import title from "../../assets/images/birthday/title.png";
 </script>
 
 <main>
 	<nav>
-		<a href="/">home</a>
+		<a href="/">
+			<MoveLeft size={40} />
+			home
+		</a>
 	</nav>
 	<div class="inner">
 		<img src={title} alt="zack birthday" />
@@ -51,6 +55,7 @@
 		width: 100%;
 		top: 0.5vw;
 		left: 1vw;
+		display: flex;
 
 		> * {
 			color: white;
@@ -58,6 +63,14 @@
 			text-shadow: 0.15vw 0.15vw 0vw rgba(0, 0, 0, 40%);
 			font-family: "Cause";
 			font-size: 2vw;
+			display: flex;
+			align-items: center;
+			gap: 0.5em;
+			transition: scale 0.2s;
+
+			&:hover {
+				scale: 105%;
+			}
 		}
 	}
 

@@ -61,7 +61,7 @@
 	<main>
 		<div class="zackmas">
 			<h1>Zackmas 2026</h1>
-			<h2>featuring love and mistborn</h2>
+			<h2>featuring mistborn</h2>
 		</div>
 
 		<div class="mistborn">
@@ -83,7 +83,7 @@
 	@import url("https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Fredericka+the+Great&family=Henny+Penny&family=Rouge+Script&family=Rubik+Spray+Paint&display=swap");
 
 	.wrapper {
-		background-color: #16243c;
+		background-image: linear-gradient(to bottom, #192a48, #132037);
 	}
 
 	nav {

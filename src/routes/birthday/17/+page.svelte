@@ -42,7 +42,7 @@
 </script>
 
 <main>
-	<a class="back" href="/"><LeftArrowIcon stroke="white" style="width: 5rem;" /></a>
+	<a class="back" href="/birthday"><LeftArrowIcon stroke="white" style="width: 5rem;" /></a>
 	<div class="inner">
 		<span class="title">Happy Birthday Zack!! :D</span>
 

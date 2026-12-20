@@ -7,7 +7,7 @@
 	let image = $derived(color === "red" ? redHeart : pinkHeart);
 </script>
 
-<div class="wrapper" style:height="{y}px" style:left="{x}px" style:width="{size * 100}px">
+<div class="wrapper" style:height="{y / 20}vw" style:left="{x / 20.5}vw" style:width="{size * 5.3}vw">
 	<div class={["string", color]}></div>
 	<div class="heart">
 		<img src={image} alt="heart" />

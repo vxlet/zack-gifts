@@ -16,6 +16,7 @@
 		</a>
 	</nav>
 	<h1>Zackiversary</h1>
+	<span class="subtitle">(our ship name, not you)</span>
 	<div class="buttons">
 		<a href="/anniversary/1month">
 			<img class="watercolor" src={watercolorImage} alt="watercolor" />
@@ -39,6 +40,13 @@
 
 <style>
 	@import url("https://fonts.googleapis.com/css2?family=Limelight&family=Parisienne&family=UnifrakturMaguntia&display=swap");
+
+	.subtitle {
+		font-family: "Parisienne";
+		font-size: 1.5vw;
+		font-weight: bold;
+		color: #9578a4;
+	}
 
 	.lavender-corner-left {
 		pointer-events: none;
