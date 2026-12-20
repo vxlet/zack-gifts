@@ -205,6 +205,7 @@
 
 			> * {
 				padding: 0.25em 2em 0.25em 2em;
+				box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
 				background-color: darkred;
 				text-align: center;
 				color: white;

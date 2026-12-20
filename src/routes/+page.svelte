@@ -42,7 +42,6 @@
 		<img class="logo" src={logo} alt="logo" />
 		<div class="nav">
 			<a class="selected" href="/">home</a>
-			<a href="/about">about</a>
 		</div>
 	</nav>
 	<main>
