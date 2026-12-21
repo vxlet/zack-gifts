@@ -1,0 +1,1 @@
+var e=``+new URL(`../assets/icicles.CwM79ncS.png`,import.meta.url).href,t=``+new URL(`../assets/snow_floor.Du2Wmjrd.png`,import.meta.url).href,n=``+new URL(`../assets/tree.P7N_Whdy.png`,import.meta.url).href;export{t as n,e as r,n as t};

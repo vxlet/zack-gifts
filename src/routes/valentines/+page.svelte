@@ -171,62 +171,135 @@
 		}
 	}
 
-	.next {
-		font-family: "Rouge Script";
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 1vw;
-		margin-top: auto;
-		margin-bottom: 2vw;
-		color: white;
-
-		span:not(.countdown) {
-			font-size: 2vw;
-			font-weight: bold;
-		}
-
-		.countdown {
-			background-image: linear-gradient(to bottom right, rgb(255, 170, 183), rgb(232, 116, 133));
-			transform: skew(-15deg);
+	@media (orientation: landscape) {
+		.next {
+			font-family: "Rouge Script";
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1vw;
+			margin-top: auto;
+			margin-bottom: 2vw;
 			color: white;
-			font-size: 2.5vw;
-			padding: 0.5vw 3vw 0.5vw 3vw;
-			box-shadow: 0.5vw 0.5vw 0px rgba(0, 0, 0, 20%);
-			font-weight: bold;
+
+			span:not(.countdown) {
+				font-size: 2vw;
+				font-weight: bold;
+			}
+
+			.countdown {
+				background-image: linear-gradient(to bottom right, rgb(255, 170, 183), rgb(232, 116, 133));
+				transform: skew(-15deg);
+				color: white;
+				font-size: 2.5vw;
+				padding: 0.5vw 3vw 0.5vw 3vw;
+				box-shadow: 0.5vw 0.5vw 0px rgba(0, 0, 0, 20%);
+				font-weight: bold;
+			}
 		}
 	}
 
-	.empty {
-		color: white;
-		font-family: "Rouge Script";
-		text-shadow: 0.05vw 0.05vw 0.5vw rgba(0, 0, 0, 90%);
-		margin-top: 8vw;
-		font-size: 2vw;
+	@media (orientation: portrait) {
+		.next {
+			font-family: "Rouge Script";
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1vw;
+			margin-top: auto;
+			margin-bottom: 5dvh;
+			color: white;
+
+			span:not(.countdown) {
+				font-size: 6vw;
+				font-weight: bold;
+			}
+
+			.countdown {
+				background-image: linear-gradient(to bottom right, rgb(255, 170, 183), rgb(232, 116, 133));
+				transform: skew(-15deg);
+				color: white;
+				font-size: 8vw;
+				padding: 0.5vw 3vw 0.5vw 3vw;
+				box-shadow: 0.5vw 0.5vw 0px rgba(0, 0, 0, 20%);
+				font-weight: bold;
+			}
+		}
 	}
 
-	nav {
-		position: fixed;
-		top: 0px;
-		left: 0px;
-		display: flex;
-		padding: 1vw;
-		width: 100%;
-		padding-left: 1.5vw;
-
-		> * {
+	@media (orientation: portrait) {
+		.empty {
 			color: white;
 			font-family: "Rouge Script";
-			font-size: 3vw;
-			display: flex;
-			align-items: center;
-			gap: 0.5em;
-			font-weight: bold;
-			transition: scale 0.2s;
-			text-shadow: 0px 0px 0.8vw black;
+			text-shadow: 0.05vw 0.05vw 0.5vw rgba(0, 0, 0, 90%);
+			margin-top: 15dvh;
+			font-size: 8vw;
+			text-align: center;
+		}
+	}
 
-			&:hover {
-				scale: 105%;
+	@media (orientation: landscape) {
+		.empty {
+			color: white;
+			font-family: "Rouge Script";
+			text-shadow: 0.05vw 0.05vw 0.5vw rgba(0, 0, 0, 90%);
+			margin-top: 8vw;
+			font-size: 2vw;
+		}
+	}
+
+	@media (orientation: landscape) {
+		nav {
+			position: fixed;
+			top: 0px;
+			left: 0px;
+			display: flex;
+			padding: 1vw;
+			width: 100%;
+			padding-left: 1.5vw;
+
+			> * {
+				color: white;
+				font-family: "Rouge Script";
+				font-size: 3vw;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				font-weight: bold;
+				transition: scale 0.2s;
+				text-shadow: 0px 0px 0.8vw black;
+
+				&:hover {
+					scale: 105%;
+				}
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		nav {
+			position: fixed;
+			top: 0px;
+			left: 0px;
+			display: flex;
+			padding: 1vw;
+			width: 100%;
+			padding-left: 1.5vw;
+
+			> * {
+				color: white;
+				font-family: "Rouge Script";
+				font-size: 8vw;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				font-weight: bold;
+				transition: scale 0.2s;
+				text-shadow: 0px 0px 2vw black;
+
+				&:hover {
+					scale: 105%;
+				}
 			}
 		}
 	}
@@ -243,14 +316,30 @@
 		height: 100%;
 	}
 
-	h1 {
-		color: white;
-		font-family: "Mea Culpa", cursive;
-		font-weight: bold;
-		text-shadow: 0.05em 0.05em 0.1em black;
-		text-align: center;
-		font-size: 7vw;
-		line-height: 1em;
-		transform: skew(-15deg) rotate(-10deg);
+	@media (orientation: landscape) {
+		h1 {
+			color: white;
+			font-family: "Mea Culpa", cursive;
+			font-weight: bold;
+			text-shadow: 0.05em 0.05em 0.1em black;
+			text-align: center;
+			font-size: 7vw;
+			line-height: 1em;
+			transform: skew(-15deg) rotate(-10deg);
+		}
+	}
+
+	@media (orientation: portrait) {
+		h1 {
+			color: white;
+			font-family: "Mea Culpa", cursive;
+			font-weight: bold;
+			text-shadow: 0.05em 0.05em 0.1em black;
+			text-align: center;
+			font-size: 20vw;
+			margin-top: 5dvh;
+			line-height: 1em;
+			transform: skew(-15deg) rotate(-10deg);
+		}
 	}
 </style>

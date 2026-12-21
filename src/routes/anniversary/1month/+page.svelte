@@ -111,39 +111,79 @@
 		rotate: -15deg;
 	}
 
-	.text {
-		background-position: center;
-		background-size: contain;
-		background-repeat: no-repeat;
-		height: 100%;
-		padding: 6vw;
-		padding-top: 2vw;
-		padding-bottom: 2vw;
-		position: relative;
-		max-height: 100%;
-		overflow: hidden;
-
-		p {
-			z-index: 2;
-			isolation: isolate;
+	@media (orientation: landscape) {
+		.text {
+			background-position: center;
+			background-size: contain;
+			background-repeat: no-repeat;
 			height: 100%;
-			overflow-y: auto;
-			font-family: "Arial";
-			font-weight: normal;
-			font-size: 1.25vw;
-		}
+			padding: 6vw;
+			padding-top: 2vw;
+			padding-bottom: 2vw;
+			position: relative;
+			max-height: 100%;
+			overflow: hidden;
 
-		&::before {
-			content: "";
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			box-shadow: 0px 0px 1vw black;
-			background-color: black;
-			width: 79%;
-			height: 96%;
-			border-radius: 2vw;
+			p {
+				z-index: 2;
+				isolation: isolate;
+				height: 100%;
+				overflow-y: auto;
+				font-family: "Arial";
+				font-weight: normal;
+				font-size: 1.25vw;
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0px 0px 1vw black;
+				background-color: black;
+				width: 79%;
+				height: 96%;
+				border-radius: 2vw;
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		.text {
+			background-position: center;
+			background-size: contain;
+			background-repeat: no-repeat;
+			height: 100%;
+			padding: 12vw;
+			padding-top: 10dvh;
+			padding-bottom: 2vw;
+			position: relative;
+			max-height: 100%;
+			overflow: hidden;
+
+			p {
+				z-index: 2;
+				isolation: isolate;
+				height: 75%;
+				overflow-y: auto;
+				font-family: "Arial";
+				font-weight: normal;
+				font-size: 5vw;
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				box-shadow: 0px 0px 1vw black;
+				background-color: black;
+				width: 79%;
+				height: 64%;
+				border-radius: 10vw;
+			}
 		}
 	}
 
@@ -156,70 +196,163 @@
 		width: 85%;
 	}
 
-	.gifts {
-		display: grid;
-		width: 100%;
-		height: 33vw;
-		align-items: center;
-		gap: 10vw;
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-	p {
-		font-family: "Patrick Hand";
-		font-weight: bold;
-		font-size: 2vw;
-	}
-
-	.lavender-corner-left {
-		pointer-events: none;
-		position: fixed;
-		bottom: 0px;
-		left: 0px;
-		width: 10vw;
-	}
-
-	.lavender-corner-right {
-		pointer-events: none;
-		position: fixed;
-		bottom: 0px;
-		right: 0px;
-		transform: scaleX(-1);
-		width: 10vw;
-	}
-	nav {
-		position: fixed;
-		top: 0px;
-		left: 0px;
-		width: 100%;
-		padding-left: 2vw;
-		display: flex;
-		padding-top: 0.5vw;
-
-		> * {
-			color: black;
-			display: flex;
+	@media (orientation: landscape) {
+		.gifts {
+			display: grid;
+			width: 100%;
+			height: 33vw;
 			align-items: center;
-			gap: 0.5em;
-			font-family: "Parisienne";
-			font-weight: bold;
-			font-size: 2.5vw;
-			transition: scale 0.2s;
+			gap: 10vw;
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
 
-			&:hover {
-				scale: 105%;
+	@media (orientation: portrait) {
+		.gifts {
+			display: grid;
+			width: 100%;
+			height: 100dvh;
+			align-items: center;
+			gap: 1vw;
+			grid-template-rows: repeat(2, 1fr);
+		}
+	}
+
+	@media (orientation: landscape) {
+		p {
+			font-family: "Patrick Hand";
+			font-weight: bold;
+			font-size: 2vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		p {
+			font-family: "Patrick Hand";
+			font-weight: bold;
+			font-size: 5vw;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.lavender-corner-left {
+			pointer-events: none;
+			position: fixed;
+			bottom: 0px;
+			left: 0px;
+			width: 10vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.lavender-corner-left {
+			pointer-events: none;
+			position: fixed;
+			bottom: 0px;
+			left: 0px;
+			width: 20vw;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.lavender-corner-right {
+			pointer-events: none;
+			position: fixed;
+			bottom: 0px;
+			right: 0px;
+			transform: scaleX(-1);
+			width: 10vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.lavender-corner-right {
+			pointer-events: none;
+			position: fixed;
+			bottom: 0px;
+			right: 0px;
+			transform: scaleX(-1);
+			width: 20vw;
+		}
+	}
+
+	@media (orientation: landscape) {
+		nav {
+			position: fixed;
+			top: 0px;
+			left: 0px;
+			width: 100%;
+			padding-left: 2vw;
+			display: flex;
+			padding-top: 0.5vw;
+
+			> * {
+				color: black;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				font-family: "Parisienne";
+				font-weight: bold;
+				font-size: 2.5vw;
+				transition: scale 0.2s;
+
+				&:hover {
+					scale: 105%;
+				}
 			}
 		}
 	}
 
-	main {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		width: 100%;
-		background-size: cover;
-		background-position: center;
-		height: 100%;
-		padding: 5vw;
+	@media (orientation: portrait) {
+		nav {
+			position: fixed;
+			top: 0px;
+			left: 0px;
+			width: 100%;
+			padding-left: 2vw;
+			display: flex;
+			padding-top: 0.5vw;
+
+			> * {
+				color: black;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				font-family: "Parisienne";
+				font-weight: bold;
+				font-size: 8vw;
+				transition: scale 0.2s;
+
+				&:hover {
+					scale: 105%;
+				}
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		main {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 100%;
+			background-size: cover;
+			background-position: center;
+			height: 100%;
+			padding: 5vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		main {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			width: 100%;
+			background-size: cover;
+			background-position: center;
+			height: 100%;
+			padding: 5vw;
+		}
 	}
 </style>

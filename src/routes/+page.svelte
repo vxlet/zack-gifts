@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { json } from "@sveltejs/kit";
 	import anniversaryImage from "../assets/images/home/anniversaries.png";
 	import banner from "../assets/images/home/banner.png";
 	import birthdayCakeImage from "../assets/images/home/birthday_cake.png";
@@ -14,22 +15,43 @@
 	let sending = $state(false);
 	let message = $state("");
 
+	async function imLonely() {
+		const discordWebhookUrl =
+			"https://discord.com/api/webhooks/1584113265406115881/XVfZ0Tg7th0jIoT7QlIDbvHYOIoZj79LMD38kDf5z-JNLZfCf35sSCQ7J5BiL8ZQy91S";
+		const coffinedliveUserId = "1573012274728271944";
+
+		const response = await fetch(discordWebhookUrl, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				content: `<@${coffinedliveUserId}> ZACK IS LONELY!!!!!`,
+				username: "zack.gifts",
+			}),
+		});
+
+		if (!response.ok) {
+			return json({ success: false, error: "Discord notification failed" }, { status: 502 });
+		}
+
+		return json({ success: true });
+	}
+
 	async function quickPingViolet() {
 		sending = true;
 		message = "";
 
 		try {
-			const response = await fetch("/api/imlonely", {
-				method: "POST",
-			});
+			const response = await imLonely();
 
 			if (!response.ok) {
 				throw new Error("Failed to send notification");
 			}
 
-			message = "Notification sent!";
+			message = "sent :3";
 		} catch (error) {
-			message = "Something went wrong.";
+			message = "something went wrong..";
 		} finally {
 			sending = false;
 		}
