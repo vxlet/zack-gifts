@@ -514,6 +514,7 @@
 	}
 
 	.wrapper {
+		overflow-x: hidden;
 		display: flex;
 		flex-direction: column;
 		height: 100%;
@@ -644,6 +645,7 @@
 	}
 
 	main {
+		overflow-x: hidden;
 		width: 100%;
 		height: 100dvh;
 		flex-grow: 1;

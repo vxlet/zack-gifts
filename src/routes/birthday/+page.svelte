@@ -139,6 +139,10 @@
 			flex-direction: column;
 			gap: 4vw;
 			align-items: center;
+
+			img {
+				width: 50vw;
+			}
 		}
 	}
 
