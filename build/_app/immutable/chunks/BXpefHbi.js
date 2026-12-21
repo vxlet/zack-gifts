@@ -1,1 +1,0 @@
-var e=``+new URL(`../assets/background.CnXd9MqU.jpg`,import.meta.url).href;export{e as t};
