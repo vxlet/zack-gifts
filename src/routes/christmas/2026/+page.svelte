@@ -113,7 +113,7 @@
 				Merry Christ
 				<span>mist</span>
 			</h2>
-			<h3>violet reads the entire first mistborn book out loud. on video. seriously. its 26 hours long.</h3>
+			<h3>violet reads the entire first mistborn book out loud. on recording. seriously. its 26 hours long.</h3>
 			<div class="video">
 				<video controls></video>
 				<div class="parts">
@@ -180,126 +180,204 @@
 <style>
 	@import url("https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Henny+Penny&family=Rouge+Script&display=swap");
 
-	.subtitle {
-		font-family: "Fredericka the Great", serif;
-		font-size: 1.5vw;
-		color: white;
-		background-color: darkred;
-		transform: skew(-15deg) rotate(-5deg);
-		padding: 0.1em 0.5em 0.1em 0.5em;
-		box-shadow: 0.5vw 0.5vw 0px white;
+	@media (orientation: landscape) {
+		.subtitle {
+			font-family: "Fredericka the Great", serif;
+			font-size: 1.5vw;
+			color: white;
+			background-color: darkred;
+			transform: skew(-15deg) rotate(-5deg);
+			padding: 0.1em 0.5em 0.1em 0.5em;
+			box-shadow: 0.5vw 0.5vw 0px white;
+		}
 	}
 
-	.parts {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-
-		.logue {
-			width: 100%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 2vw;
-			margin-bottom: 1vw;
-
-			> * {
-				padding: 0.25em 2em 0.25em 2em;
-				box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
-				background-color: darkred;
-				text-align: center;
-				color: white;
-				font-size: 1.25vw;
-				font-family: "Rouge Script";
-				font-weight: bold;
-				transition: scale 0.2s;
-
-				&:hover {
-					scale: 105%;
-				}
-			}
-		}
-
-		.part {
+	@media (orientation: portrait) {
+		.subtitle {
 			font-family: "Fredericka the Great", serif;
-			text-transform: uppercase;
-			font-size: 3vw;
-			position: relative;
-			width: 50%;
-			text-align: center;
-
-			&:last-child {
-				margin-left: auto;
-				margin-right: auto;
-			}
+			font-size: 5vw;
+			color: white;
+			background-color: darkred;
+			transform: skew(-15deg) rotate(-5deg);
+			padding: 0.1em 0.5em 0.1em 0.5em;
+			box-shadow: 1vw 1vw 0px white;
 		}
+	}
 
-		.chapters {
-			margin-bottom: 1vw;
+	@media (orientation: landscape) {
+		.parts {
 			display: flex;
-			gap: 1vw;
 			align-items: center;
-			justify-content: center;
-			place-items: center;
-			width: fit-content;
-			margin-left: auto;
-			margin-right: auto;
-			position: relative;
-			justify-content: center;
-			padding: 1vw;
-			display: grid;
+			flex-wrap: wrap;
 
-			button {
-				font-family: "Rouge Script";
-				font-size: 2vw;
+			.logue {
+				width: 100%;
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				font-weight: bold;
-				background-size: cover;
-				background-color: darkred;
-				color: white;
-				width: 2.25vw;
-				height: 2.25vw;
-				transition: scale 0.2s;
-				box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
+				gap: 2vw;
+				margin-bottom: 1vw;
 
-				&:hover {
-					scale: 108%;
+				> * {
+					padding: 0.25em 2em 0.25em 2em;
+					box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
+					background-color: darkred;
+					text-align: center;
+					color: white;
+					font-size: 1.25vw;
+					font-family: "Rouge Script";
+					font-weight: bold;
+					transition: scale 0.2s;
+
+					&:hover {
+						scale: 105%;
+					}
+				}
+			}
+
+			.part {
+				font-family: "Fredericka the Great", serif;
+				text-transform: uppercase;
+				font-size: 3vw;
+				position: relative;
+				width: 50%;
+				text-align: center;
+
+				&:last-child {
+					margin-left: auto;
+					margin-right: auto;
+				}
+			}
+
+			.chapters {
+				margin-bottom: 1vw;
+				display: flex;
+				gap: 1vw;
+				align-items: center;
+				justify-content: center;
+				place-items: center;
+				width: fit-content;
+				margin-left: auto;
+				margin-right: auto;
+				position: relative;
+				justify-content: center;
+				padding: 1vw;
+				display: grid;
+
+				button {
+					font-family: "Rouge Script";
+					font-size: 2vw;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					font-weight: bold;
+					background-size: cover;
+					background-color: darkred;
+					color: white;
+					width: 2.25vw;
+					height: 2.25vw;
+					transition: scale 0.2s;
+					box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
+
+					&:hover {
+						scale: 108%;
+					}
 				}
 			}
 		}
 	}
 
-	.mistborn {
-		box-shadow: 0px 0px 4vw #d8e4f4;
-		z-index: 9;
-		background: linear-gradient(to bottom, #d8e4f4, #aaaacc);
-		width: 100%;
-		height: 100dvh;
-		display: flex;
-		padding: 3vw;
-		flex-direction: column;
-		align-items: center;
-
-		h2 {
-			font-family: "Fredericka the Great", serif;
-			color: black;
-			font-size: 5vw;
-			text-transform: uppercase;
+	@media (orientation: portrait) {
+		.parts {
 			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
 
-			span {
-				color: #ff4455;
+			.logue {
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 2vw;
+				margin-bottom: 1vw;
+
+				> * {
+					padding: 0.25em 2em 0.25em 2em;
+					box-shadow: 1vw 1vw 0px #e6f1ff;
+					background-color: darkred;
+					text-align: center;
+					color: white;
+					font-size: 5vw;
+					font-family: "Rouge Script";
+					font-weight: bold;
+					transition: scale 0.2s;
+
+					&:hover {
+						scale: 105%;
+					}
+				}
+			}
+
+			.part {
+				font-family: "Fredericka the Great", serif;
+				text-transform: uppercase;
+				font-size: 8vw;
+				position: relative;
+				width: 100%;
+				text-align: center;
+
+				&:last-child {
+					margin-left: auto;
+					margin-right: auto;
+				}
+			}
+
+			.chapters {
+				margin-bottom: 1vw;
+				display: flex;
+				gap: 3vw;
+				align-items: center;
+				justify-content: center;
+				place-items: center;
+				width: fit-content;
+				margin-left: auto;
+				margin-right: auto;
+				position: relative;
+				justify-content: center;
+				padding: 1vw;
+				display: grid;
+
+				button {
+					font-family: "Rouge Script";
+					font-size: 6vw;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					font-weight: bold;
+					background-size: cover;
+					background-color: darkred;
+					color: white;
+					width: 8vw;
+					height: 8vw;
+					transition: scale 0.2s;
+					box-shadow: 1vw 1vw 0px #e6f1ff;
+
+					&:hover {
+						scale: 108%;
+					}
+				}
 			}
 		}
+	}
 
+	@media (orientation: landscape) {
 		.video {
 			width: 100%;
 			flex-grow: 1;
 			margin-top: 2vw;
 			display: grid;
-			grid-template-columns: repeat(2, 1fr);
+			gap: 2vw;
+			grid-template-columns: 60% 40%;
 			align-items: center;
 
 			video {
@@ -307,13 +385,90 @@
 				background-color: black;
 			}
 		}
+	}
 
-		h3 {
-			font-family: "Henny Penny";
-			font-size: 1.5vw;
-			font-weight: bold;
+	@media (orientation: portrait) {
+		.video {
+			width: 100%;
+			flex-grow: 1;
+			margin-top: 2vw;
+			display: flex;
+			flex-direction: column;
+			gap: 2vw;
+			align-items: center;
 
-			text-shadow: 0.05em 0.05em 0px #ff4455;
+			video {
+				aspect-ratio: 16 / 9;
+				background-color: black;
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		.mistborn {
+			box-shadow: 0px 0px 4vw #d8e4f4;
+			z-index: 9;
+			background: linear-gradient(to bottom, #d8e4f4, #aaaacc);
+			width: 100%;
+			height: 100dvh;
+			display: flex;
+			padding: 3vw;
+			flex-direction: column;
+			align-items: center;
+
+			h2 {
+				font-family: "Fredericka the Great", serif;
+				color: black;
+				font-size: 5vw;
+				text-transform: uppercase;
+				display: flex;
+
+				span {
+					color: #ff4455;
+				}
+			}
+
+			h3 {
+				font-family: "Henny Penny";
+				font-size: 1.5vw;
+				font-weight: bold;
+
+				text-shadow: 0.05em 0.05em 0px #ff4455;
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		.mistborn {
+			box-shadow: 0px 0px 4vw #d8e4f4;
+			z-index: 9;
+			background: linear-gradient(to bottom, #d8e4f4, #aaaacc);
+			width: 100%;
+			height: 100dvh;
+			display: flex;
+			padding: 3vw;
+			flex-direction: column;
+			align-items: center;
+
+			h2 {
+				font-family: "Fredericka the Great", serif;
+				color: black;
+				font-size: 8vw;
+				text-transform: uppercase;
+				display: flex;
+
+				span {
+					color: #ff4455;
+				}
+			}
+
+			h3 {
+				font-family: "Henny Penny";
+				font-size: 1.5vw;
+				font-weight: bold;
+
+				text-shadow: 0.05em 0.05em 0px #ff4455;
+			}
 		}
 	}
 
@@ -365,54 +520,112 @@
 		background-color: #777799;
 	}
 
-	nav {
-		background-color: #abcaec;
-		width: 100%;
-		height: 4vw;
-		position: absolute;
-		top: 0px;
-		left: 0px;
-		z-index: 999;
-		display: flex;
-		align-items: center;
-		padding-left: 2vw;
-		padding-top: 0.8vw;
-
-		> * {
-			color: white;
-			font-family: "Henny Penny";
-			font-size: 1.5vw;
-			transition: scale 0.2s;
+	@media (orientation: landscape) {
+		nav {
+			background-color: #abcaec;
+			width: 100%;
+			height: 4vw;
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			z-index: 999;
 			display: flex;
 			align-items: center;
-			gap: 0.5em;
-			text-shadow: 0px 0px 0.5vw black;
+			padding-left: 2vw;
+			padding-top: 0.8vw;
 
-			&:hover {
-				scale: 108%;
+			> * {
+				color: white;
+				font-family: "Henny Penny";
+				font-size: 1.5vw;
+				transition: scale 0.2s;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				text-shadow: 0px 0px 0.5vw black;
+
+				&:hover {
+					scale: 108%;
+				}
+			}
+		}
+	}
+	@media (orientation: portrait) {
+		nav {
+			background-color: #abcaec;
+			width: 100%;
+			height: 5dvh;
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			z-index: 999;
+			display: flex;
+			align-items: center;
+			padding-left: 2vw;
+			padding-top: 0.8vw;
+
+			> * {
+				color: white;
+				font-family: "Henny Penny";
+				font-size: 5vw;
+				transition: scale 0.2s;
+				display: flex;
+				align-items: center;
+				gap: 0.5em;
+				text-shadow: 0px 0px 2vw black;
+
+				&:hover {
+					scale: 108%;
+				}
 			}
 		}
 	}
 
-	h1 {
-		font-family: "Fredericka the Great", serif;
-		color: white;
-		font-size: 7vw;
-		transform: skew(-15deg) rotate(-5deg);
-		text-align: center;
-		text-transform: uppercase;
-		position: relative;
+	@media (orientation: landscape) {
+		h1 {
+			font-family: "Fredericka the Great", serif;
+			color: white;
+			font-size: 7vw;
+			transform: skew(-15deg) rotate(-5deg);
+			text-align: center;
+			text-transform: uppercase;
+			position: relative;
 
-		&::before {
-			content: "merry";
-			color: #ff4455;
-			font-family: "Rouge Script", cursive;
-			text-transform: none;
-			position: absolute;
-			top: -0.2em;
-			left: -1em;
-			font-size: 4vw;
-			rotate: -25deg;
+			&::before {
+				content: "merry";
+				color: #ff4455;
+				font-family: "Rouge Script", cursive;
+				text-transform: none;
+				position: absolute;
+				top: -0.2em;
+				left: -1em;
+				font-size: 4vw;
+				rotate: -25deg;
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		h1 {
+			font-family: "Fredericka the Great", serif;
+			color: white;
+			font-size: 15vw;
+			transform: skew(-15deg) rotate(-5deg);
+			text-align: center;
+			text-transform: uppercase;
+			position: relative;
+
+			&::before {
+				content: "merry";
+				color: #ff4455;
+				font-family: "Rouge Script", cursive;
+				text-transform: none;
+				position: absolute;
+				top: -0.2em;
+				left: -1em;
+				font-size: 10vw;
+				rotate: -25deg;
+			}
 		}
 	}
 

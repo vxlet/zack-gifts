@@ -116,9 +116,9 @@
 		background-size: contain;
 		background-repeat: no-repeat;
 		height: 100%;
-		padding: 5vw;
-		padding-top: 1vw;
-		padding-bottom: 1vw;
+		padding: 6vw;
+		padding-top: 2vw;
+		padding-bottom: 2vw;
 		position: relative;
 		max-height: 100%;
 		overflow: hidden;

@@ -38,6 +38,7 @@
 
 <div class="wrapper">
 	<img class="footer" src={footer} alt="footer" />
+	<div class="prenav"></div>
 	<nav style:background-image="url('{banner}')">
 		<img class="logo" src={logo} alt="logo" />
 		<div class="nav">
@@ -86,44 +87,68 @@
 	@import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Playpen+Sans:wght@100..800&display=swap");
 	@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap");
 
-	.quick-ping {
-		position: fixed;
-		top: 8vw;
-		right: 1vw;
-		background-color: dimgray;
-		border-radius: 50%;
-		width: 7vw;
-		height: 7vw;
-		color: white;
-		transition: scale 0.2s;
-		box-shadow: 0.25vw 0.25vw 0vw rgba(0, 0, 0, 20%);
-		padding: 1vw;
-
-		.inner {
-			font-family: "Bowlby One";
-			font-size: 0.8vw;
-			background-image: linear-gradient(to bottom right, #ff99a5, #dd3339);
-			box-shadow: 0px 0px 1vw black;
-			border-radius: 50%;
-			width: 100%;
-			display: flex;
-			line-height: 1.25em;
-			align-items: center;
-			justify-content: center;
-			height: 100%;
-		}
-
-		&:hover {
-			scale: 105%;
-		}
-
-		&:active {
-			scale: 100%;
+	@media (orientation: portrait) {
+		.quick-ping {
+			display: none;
 		}
 	}
 
-	.christmas-button {
-		transform: translateY(-10%);
+	@media (orientation: landscape) {
+		.quick-ping {
+			position: fixed;
+			top: 8vw;
+			right: 1vw;
+			background-color: dimgray;
+			border-radius: 50%;
+			width: 7vw;
+			height: 7vw;
+			color: white;
+			transition: scale 0.2s;
+			box-shadow: 0.25vw 0.25vw 0vw rgba(0, 0, 0, 20%);
+			padding: 1vw;
+
+			.inner {
+				font-family: "Bowlby One";
+				font-size: 0.8vw;
+				background-image: linear-gradient(to bottom right, #ff99a5, #dd3339);
+				box-shadow: 0px 0px 1vw black;
+				border-radius: 50%;
+				width: 100%;
+				display: flex;
+				line-height: 1.25em;
+				align-items: center;
+				justify-content: center;
+				height: 100%;
+			}
+
+			&:hover {
+				scale: 105%;
+			}
+
+			&:active {
+				scale: 100%;
+			}
+		}
+	}
+
+	@media (orientation: portrait) {
+		.prenav {
+			height: 6dvh;
+			background-color: #fcccdc;
+			width: 100%;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.christmas-button {
+			transform: translateY(-10%);
+		}
+	}
+
+	main {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 
 	.nav {
@@ -161,46 +186,108 @@
 		bottom: 0px;
 	}
 
-	.title {
-		font-family: "Playpen Sans";
-		width: 38%;
-		margin-left: auto;
-		margin-right: auto;
-		display: flex;
-		justify-content: center;
-		transform: translateY(-30%);
+	@media (orientation: landscape) {
+		.title {
+			font-family: "Playpen Sans";
+			width: 38%;
+			margin-left: auto;
+			margin-right: auto;
+			display: flex;
+			justify-content: center;
+			transform: translateY(-30%);
+		}
 	}
 
-	.logo {
-		margin-left: 9vw;
-		margin-top: 2.2vw;
-		width: 25vw;
-		color: #bf2f40;
+	@media (orientation: portrait) {
+		.title {
+			font-family: "Playpen Sans";
+			margin-top: 3dvh;
+			width: 80%;
+			margin-left: auto;
+			margin-right: auto;
+			display: flex;
+			justify-content: center;
+			transform: translateY(-30%);
+		}
+	}
+
+	@media (orientation: landscape) {
+		.logo {
+			margin-left: 9vw;
+			margin-top: 2.2vw;
+			width: 25vw;
+			color: #bf2f40;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.logo {
+			margin-top: -10dvh;
+			margin-left: 15vw;
+			width: 60vw;
+			color: #bf2f40;
+		}
 	}
 
 	.wrapper {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
+		align-items: center;
 		position: relative;
-		overflow: hidden;
 		background-color: #fdf0e6;
 	}
 
-	.red-present {
-		position: fixed;
-		bottom: -2vw;
-		left: -2vw;
-		width: 12vw;
-		rotate: 10deg;
+	@media (orientation: landscape) {
+		.wrapper {
+			overflow: hidden;
+		}
 	}
 
-	.purple-present-left {
-		position: fixed;
-		bottom: -2vw;
-		left: 4vw;
-		width: 8vw;
-		rotate: 0deg;
+	@media (orientation: portrait) {
+		.wrapper {
+			overflow-y: auto;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.red-present {
+			position: fixed;
+			bottom: -2vw;
+			left: -2vw;
+			width: 12vw;
+			rotate: 10deg;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.red-present {
+			position: fixed;
+			bottom: -5vw;
+			left: -5vw;
+			width: 35vw;
+			rotate: 10deg;
+		}
+	}
+
+	@media (orientation: landscape) {
+		.purple-present-left {
+			position: fixed;
+			bottom: -2vw;
+			left: 4vw;
+			width: 8vw;
+			rotate: 0deg;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.purple-present-left {
+			position: fixed;
+			bottom: -5vw;
+			left: 10vw;
+			width: 25vw;
+			rotate: 0deg;
+		}
 	}
 
 	.justcuz {
@@ -211,12 +298,24 @@
 		}
 	}
 
-	.purple-present {
-		position: fixed;
-		bottom: -1.5vw;
-		right: -1vw;
-		width: 10vw;
-		rotate: -10deg;
+	@media (orientation: landscape) {
+		.purple-present {
+			position: fixed;
+			bottom: -1.5vw;
+			right: -1vw;
+			width: 10vw;
+			rotate: -10deg;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.purple-present {
+			position: fixed;
+			bottom: -5vw;
+			right: -3vw;
+			width: 30vw;
+			rotate: -10deg;
+		}
 	}
 
 	nav {
@@ -228,18 +327,62 @@
 		position: relative;
 	}
 
-	.buttons-bottom {
-		grid-template-columns: repeat(2, 1fr);
-		margin-left: 26vw;
-		margin-right: 26vw;
-		margin-top: -1.5vw;
+	@media (orientation: landscape) {
+		.buttons-bottom {
+			grid-template-columns: repeat(2, 1fr);
+			margin-left: 26vw;
+			margin-right: 26vw;
+			margin-top: -1.5vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.buttons-bottom {
+			grid-template-rows: repeat(2, 1fr);
+			width: 80%;
+			place-items: center;
+			margin-bottom: 10vw;
+
+			> *:nth-child(1) {
+				transform: translateX(5vw);
+			}
+
+			> *:nth-child(2) {
+				transform: translateX(-5vw);
+			}
+		}
+	}
+
+	@media (orientation: landscape) {
+		.buttons {
+			grid-template-columns: repeat(3, 1fr);
+			margin-left: 18vw;
+			margin-right: 18vw;
+		}
+	}
+
+	@media (orientation: portrait) {
+		.buttons {
+			grid-template-rows: repeat(3, 1fr);
+			place-items: center;
+			width: 70%;
+
+			> *:nth-child(1) {
+				transform: translateX(-5vw);
+			}
+
+			> *:nth-child(2) {
+				transform: translateX(5vw);
+			}
+
+			> *:nth-child(3) {
+				transform: translateX(-5vw);
+			}
+		}
 	}
 
 	.buttons {
 		overflow: visible;
-		grid-template-columns: repeat(3, 1fr);
-		margin-left: 18vw;
-		margin-right: 18vw;
 		margin-top: -2vw;
 	}
 
