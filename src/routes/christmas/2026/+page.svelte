@@ -50,47 +50,51 @@
 		};
 	}
 
+	function timestamp(hours: number, minutes: number, seconds: number) {
+		return hours * 3600 + minutes * 60 + seconds;
+	}
+
 	const chapters: Chapter[] = [
-		{ name: "Prologue", timestamp: 0 },
-		{ name: "1", timestamp: 0 },
-		{ name: "2", timestamp: 0 },
-		{ name: "3", timestamp: 0 },
-		{ name: "4", timestamp: 0 },
-		{ name: "5", timestamp: 0 },
-		{ name: "6", timestamp: 0 },
-		{ name: "7", timestamp: 0 },
-		{ name: "8", timestamp: 0 },
-		{ name: "9", timestamp: 0 },
-		{ name: "10", timestamp: 0 },
-		{ name: "11", timestamp: 0 },
-		{ name: "12", timestamp: 0 },
-		{ name: "13", timestamp: 0 },
-		{ name: "14", timestamp: 0 },
-		{ name: "15", timestamp: 0 },
-		{ name: "16", timestamp: 0 },
-		{ name: "17", timestamp: 0 },
-		{ name: "18", timestamp: 0 },
-		{ name: "19", timestamp: 0 },
-		{ name: "20", timestamp: 0 },
-		{ name: "21", timestamp: 0 },
-		{ name: "22", timestamp: 0 },
-		{ name: "23", timestamp: 0 },
-		{ name: "24", timestamp: 0 },
-		{ name: "25", timestamp: 0 },
-		{ name: "26", timestamp: 0 },
-		{ name: "27", timestamp: 0 },
-		{ name: "28", timestamp: 0 },
-		{ name: "29", timestamp: 0 },
-		{ name: "30", timestamp: 0 },
-		{ name: "31", timestamp: 0 },
-		{ name: "32", timestamp: 0 },
-		{ name: "33", timestamp: 0 },
-		{ name: "34", timestamp: 0 },
-		{ name: "35", timestamp: 0 },
-		{ name: "36", timestamp: 0 },
-		{ name: "37", timestamp: 0 },
-		{ name: "38", timestamp: 0 },
-		{ name: "Epilogue", timestamp: 0 },
+		{ name: "Prologue", timestamp: timestamp(0, 0, 0) },
+		{ name: "1", timestamp: timestamp(0, 23, 51) },
+		{ name: "2", timestamp: timestamp(0, 38, 33) },
+		{ name: "3", timestamp: timestamp(1, 4, 25) },
+		{ name: "4", timestamp: timestamp(1, 33, 57) },
+		{ name: "5", timestamp: timestamp(2, 9, 58) },
+		{ name: "6", timestamp: timestamp(2, 42, 20) },
+		{ name: "7", timestamp: timestamp(3, 22, 20) },
+		{ name: "8", timestamp: timestamp(3, 52, 26) },
+		{ name: "9", timestamp: timestamp(4, 28, 20) },
+		{ name: "10", timestamp: timestamp(4, 50, 29) },
+		{ name: "11", timestamp: timestamp(5, 20, 14) },
+		{ name: "12", timestamp: timestamp(5, 34, 38) },
+		{ name: "13", timestamp: timestamp(6, 5, 15) },
+		{ name: "14", timestamp: timestamp(6, 25, 7) },
+		{ name: "15", timestamp: timestamp(6, 44, 58) },
+		{ name: "16", timestamp: timestamp(6, 53, 59) },
+		{ name: "17", timestamp: timestamp(7, 11, 35) },
+		{ name: "18", timestamp: timestamp(7, 31, 9) },
+		{ name: "19", timestamp: timestamp(8, 8, 30) },
+		{ name: "20", timestamp: timestamp(8, 34, 39) },
+		{ name: "21", timestamp: timestamp(9, 1, 58) },
+		{ name: "22", timestamp: timestamp(9, 37, 38) },
+		{ name: "23", timestamp: timestamp(10, 0, 36) },
+		{ name: "24", timestamp: timestamp(10, 31, 52) },
+		{ name: "25", timestamp: timestamp(10, 54, 59) },
+		{ name: "26", timestamp: timestamp(11, 19, 38) },
+		{ name: "27", timestamp: timestamp(11, 42, 10) },
+		{ name: "28", timestamp: timestamp(12, 8, 58) },
+		{ name: "29", timestamp: timestamp(12, 44, 26) },
+		{ name: "30", timestamp: timestamp(13, 13, 7) },
+		{ name: "31", timestamp: timestamp(13, 43, 5) },
+		{ name: "32", timestamp: timestamp(14, 14, 30) },
+		{ name: "33", timestamp: timestamp(14, 39, 45) },
+		{ name: "34", timestamp: timestamp(15, 1, 28) },
+		{ name: "35", timestamp: timestamp(15, 23, 33) },
+		{ name: "36", timestamp: timestamp(15, 44, 4) },
+		{ name: "37", timestamp: timestamp(16, 13, 6) },
+		{ name: "38", timestamp: timestamp(16, 34, 22) },
+		{ name: "Epilogue", timestamp: timestamp(16, 58, 21) },
 	];
 </script>
 
@@ -123,7 +127,9 @@
 			</h2>
 			<h3>violet reads the entire first mistborn book out loud. on recording. seriously. all of it.</h3>
 			<div class="video">
-				<video bind:this={video} controls></video>
+				<video bind:this={video} controls>
+					<source src="https://drive.google.com/uc?export=download&id=1AbCdEfGhIjKlMnOp" type="video/mp4" />
+				</video>
 				<div class="parts">
 					<div class="logue">
 						<button onmousedown={goToChapter("Prologue")}>Prologue</button>
