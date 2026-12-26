@@ -175,8 +175,20 @@
 					</div>
 
 					<div class="listen">
-						<a target="_blank" rel="noopener noreferrer">Listen on YouTube</a>
-						<a target="_blank" rel="noopener noreferrer">Download Audio Files</a>
+						<a
+							target="_blank"
+							rel="noopener noreferrer"
+							href="https://youtube.com/playlist?list=PLAPptMUPFxgQ&si=uc0weNc7K-0s_vQ1"
+						>
+							Listen on YouTube
+						</a>
+						<a
+							target="_blank"
+							rel="noopener noreferrer"
+							href="https://drive.google.com/drive/folders/1QjckSG_OU_DvnV_g5XqI7ec57zzKs2E9?usp=sharing"
+						>
+							Download Audio Files
+						</a>
 					</div>
 				</div>
 			</div>
