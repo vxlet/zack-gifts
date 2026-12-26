@@ -7,7 +7,7 @@
 <svelte:head>
 	<link rel="stylesheet" href={globalCss} />
 	<link rel="icon" href="/favicon.png" />
-	<title>zack gifts&nbsp;&nbsp;|&nbsp;&nbsp;birthdays ^_^</title>
+	<title>zack.gifts&nbsp;&nbsp;|&nbsp;&nbsp;birthdays ^_^</title>
 </svelte:head>
 
 {@render children()}

@@ -42,7 +42,15 @@
 		timestamp: number;
 	};
 
-	let chapters: Chapter[] = [
+	let video: HTMLVideoElement;
+
+	function goToChapter(chapterName: string | number) {
+		return function () {
+			video.currentTime = chapters.find(chapter => chapter.name === `${chapterName}`)!.timestamp;
+		};
+	}
+
+	const chapters: Chapter[] = [
 		{ name: "Prologue", timestamp: 0 },
 		{ name: "1", timestamp: 0 },
 		{ name: "2", timestamp: 0 },
@@ -113,19 +121,19 @@
 				Merry Christ
 				<span>mist</span>
 			</h2>
-			<h3>violet reads the entire first mistborn book out loud. on recording. seriously. its 26 hours long.</h3>
+			<h3>violet reads the entire first mistborn book out loud. on recording. seriously. all of it.</h3>
 			<div class="video">
-				<video controls></video>
+				<video bind:this={video} controls></video>
 				<div class="parts">
 					<div class="logue">
-						<button>Prologue</button>
-						<button>Epilogue</button>
+						<button onmousedown={goToChapter("Prologue")}>Prologue</button>
+						<button onmousedown={goToChapter("Epilogue")}>Epilogue</button>
 					</div>
 					<div class="part">
 						Part I
 						<div class="chapters" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);">
 							{#each { length: 7 } as _, chapterIndex}
-								<button>{chapterIndex + 1}</button>
+								<button onmousedown={goToChapter(chapterIndex)}>{chapterIndex + 1}</button>
 							{/each}
 						</div>
 					</div>
@@ -134,7 +142,7 @@
 						Part II
 						<div class="chapters" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);">
 							{#each { length: 8 } as _, chapterIndex}
-								<button>{chapterIndex + 8}</button>
+								<button onmousedown={goToChapter(chapterIndex)}>{chapterIndex + 8}</button>
 							{/each}
 						</div>
 					</div>
@@ -143,7 +151,7 @@
 						Part III
 						<div class="chapters" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr);">
 							{#each { length: 10 } as _, chapterIndex}
-								<button>{chapterIndex + 16}</button>
+								<button onmousedown={goToChapter(chapterIndex)}>{chapterIndex + 16}</button>
 							{/each}
 						</div>
 					</div>
@@ -151,19 +159,24 @@
 					<div class="part">
 						Part IV
 						<div class="chapters" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr);">
-							{#each { length: 10 } as _, chapterIndex}
-								<button>{chapterIndex + 26}</button>
+							{#each { length: 9 } as _, chapterIndex}
+								<button onmousedown={goToChapter(chapterIndex)}>{chapterIndex + 26}</button>
 							{/each}
 						</div>
 					</div>
 
 					<div class="part">
 						Part V
-						<div class="chapters" style="grid-template-columns: repeat(3, 1fr);">
-							{#each { length: 3 } as _, chapterIndex}
-								<button>{chapterIndex + 36}</button>
+						<div class="chapters" style="grid-template-columns: repeat(4, 1fr);">
+							{#each { length: 4 } as _, chapterIndex}
+								<button onmousedown={goToChapter(chapterIndex)}>{chapterIndex + 35}</button>
 							{/each}
 						</div>
+					</div>
+
+					<div class="listen">
+						<a target="_blank" rel="noopener noreferrer">Listen on YouTube</a>
+						<a target="_blank" rel="noopener noreferrer">Download Audio Files</a>
 					</div>
 				</div>
 			</div>
@@ -179,6 +192,30 @@
 
 <style>
 	@import url("https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Henny+Penny&family=Rouge+Script&display=swap");
+
+	.listen {
+		display: flex;
+		flex-direction: column;
+		width: 50%;
+		gap: 1vw;
+
+		> * {
+			color: white;
+			font-family: "Rouge Script";
+			font-size: 1.5vw;
+			padding-top: 0.25em;
+			box-shadow: 0.25vw 0.25vw 0px #e6f1ff;
+			padding-bottom: 0.25em;
+			text-align: center;
+			width: 100%;
+			background-color: darkred;
+			transition: scale 0.2s;
+
+			&:hover {
+				scale: 103%;
+			}
+		}
+	}
 
 	@media (orientation: landscape) {
 		.subtitle {
@@ -511,6 +548,7 @@
 		height: 0.3vw;
 		width: 0.3vw;
 		position: absolute;
+		pointer-events: none;
 	}
 
 	.wrapper {

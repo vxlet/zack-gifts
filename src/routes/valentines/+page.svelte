@@ -295,7 +295,7 @@
 				gap: 0.5em;
 				font-weight: bold;
 				transition: scale 0.2s;
-				text-shadow: 0px 0px 2vw black;
+				text-shadow: 0px 0px fvw black;
 
 				&:hover {
 					scale: 105%;

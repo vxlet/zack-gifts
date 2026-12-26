@@ -232,6 +232,7 @@
 		height: 0.3vw;
 		width: 0.3vw;
 		position: absolute;
+		pointer-events: none;
 	}
 
 	.wrapper {

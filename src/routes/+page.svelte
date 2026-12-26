@@ -139,6 +139,8 @@
 				display: flex;
 				line-height: 1.25em;
 				align-items: center;
+				user-select: none;
+				cursor: pointer;
 				justify-content: center;
 				height: 100%;
 			}
